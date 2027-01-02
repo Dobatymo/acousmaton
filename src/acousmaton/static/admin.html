@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f7f2">
+  <title>Administration · Acousmaton</title>
+  <link rel="icon" href="/static/mark.svg">
+  <link rel="stylesheet" href="/static/app.css">
+  <script type="module" src="/static/admin.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a href="/" class="brand"><img src="/static/mark.svg" width="37" height="37" alt="">Acousmaton</a>
+      <a href="/">← Dashboard</a>
+    </div>
+  </header>
+  <main class="wrap settings">
+    <div class="kicker">Administration</div>
+    <h1>Users &amp; limits<span>.</span></h1>
+    <p id="admin-error" role="alert" class="error" hidden></p>
+    <div id="controls" hidden>
+      <section class="bandwidth panel" aria-labelledby="bandwidth-title">
+        <div class="row">
+          <h2 id="bandwidth-title">Live bandwidth</h2>
+          <p id="sample" class="meta" role="status">Connecting…</p>
+        </div>
+        <div class="meters">
+          <div id="incoming" class="meter">
+            <h3><span aria-hidden="true">↓</span> From YouTube</h3>
+            <div class="row">
+              <strong>—</strong>
+              <svg viewBox="0 0 118 42" preserveAspectRatio="none" aria-hidden="true">
+                <polygon></polygon><polyline vector-effect="non-scaling-stroke"></polyline>
+              </svg>
+            </div>
+            <p class="meta">—</p>
+          </div>
+          <div id="outgoing" class="meter">
+            <h3><span aria-hidden="true">↑</span> To listeners</h3>
+            <div class="row">
+              <strong>—</strong>
+              <svg viewBox="0 0 118 42" preserveAspectRatio="none" aria-hidden="true">
+                <polygon></polygon><polyline vector-effect="non-scaling-stroke"></polyline>
+              </svg>
+            </div>
+            <p class="meta">—</p>
+          </div>
+        </div>
+        <div class="debug-setting">
+          <label class="switch">
+            <input id="debug" type="checkbox" disabled aria-describedby="debug-help">
+            Debug logging
+          </label>
+          <p id="debug-help" class="meta">Write extra details to <code>acousmaton.log</code>. Restarting restores the configured setting.</p>
+        </div>
+      </section>
+      <section class="server panel">
+        <div>
+          <h2>Server capacity</h2>
+          <p class="meta" id="total"></p>
+        </div>
+        <form id="capacity">
+          <label>Concurrent transcodes
+            <input id="workers" type="number" min="0" max="64" required>
+          </label>
+          <button>Save</button>
+        </form>
+      </section>
+      <div class="library-head">
+        <h2>Accounts</h2>
+        <button id="new" class="primary">+ Invite user</button>
+      </div>
+      <p class="meta">Each new conversion counts toward the feed owner’s limit. Lowering a limit keeps existing feeds and lets active jobs finish. Zero blocks new work.</p>
+      <div id="users"></div>
+      <section id="pending" hidden>
+        <h2>Pending invitations</h2>
+        <div id="invites"></div>
+      </section>
+    </div>
+  </main>
+
+  <template id="user">
+    <form class="panel user">
+      <div class="identity">
+        <h3></h3>
+        <p class="meta"></p>
+      </div>
+      <label>Feed limit<input class="feed-limit" type="number" min="0" max="10000" required></label>
+      <label>Transcode limit<input class="transcode-limit" type="number" min="0" max="64" required></label>
+      <div class="roles">
+        <label class="switch"><input class="administrator" type="checkbox">Admin</label>
+        <label class="switch"><input class="enabled" type="checkbox">Enabled</label>
+      </div>
+      <button>Save</button>
+      <p role="alert" class="error" hidden></p>
+    </form>
+  </template>
+  <template id="invitation">
+    <div class="row panel"><p class="meta"></p><button>Revoke</button></div>
+  </template>
+  <dialog id="invite" aria-labelledby="invite-title">
+    <button class="plain close" aria-label="Close">✕</button>
+    <h2 id="invite-title">Invite a user</h2>
+    <form id="issue">
+      <p>Choose limits for the new account. You can change them after the person joins.</p>
+      <label>Feed limit<input class="feed-limit" type="number" min="0" max="10000" required></label>
+      <label>Transcode limit<input class="transcode-limit" type="number" min="0" max="64" required></label>
+      <button class="primary">Generate invitation</button>
+    </form>
+    <div id="generated" hidden>
+      <label for="invite-link">Invitation link</label>
+      <div class="row"><input id="invite-link" type="url" readonly><button id="copy-link" class="primary">Copy link</button></div>
+      <p id="local-invite" hidden>This link only works on this computer. To invite someone on another device, share the code and the server’s network address.</p>
+      <label for="issued">Invitation code</label>
+      <div class="row"><input id="issued" readonly><button id="copy">Copy code</button></div>
+      <p>Share either privately. The link fills in the code automatically. Both are shown only once and expire together after one use or 24 hours.</p>
+    </div>
+    <p role="alert" class="error" id="invite-error" hidden></p>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>

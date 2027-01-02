@@ -1,0 +1,10 @@
+# Deployment settings for this server. CLI flags take precedence.
+host = "*"
+port = 8080
+# Replace the example hostname with your server's public hostname.
+base_url = "http://podcast.example.org:8080"
+debug = false
+# Log HTTP requests separately from detailed downloader diagnostics.
+log_requests = false
+# Use MP3s with embedded chapters in the feed. RSS chapter links stay available.
+embed_mp3_chapters = true

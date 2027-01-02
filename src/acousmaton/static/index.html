@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f7f2">
+  <title>Acousmaton · Personal podcast feeds</title>
+  <link rel="icon" href="/static/mark.svg">
+  <link rel="stylesheet" href="/static/app.css">
+  <script type="module" src="/static/app.js"></script>
+</head>
+<body>
+  <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="link" viewBox="0 0 24 24"><path d="M9.8 14.2 14.2 9.8M8 10l-3.5 3.5a4.3 4.3 0 0 0 6 6L14 16m2-2 3.5-3.5a4.3 4.3 0 0 0-6-6L10 8"/></symbol>
+    <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="headphones" viewBox="0 0 24 24"><path d="M3 16v-4a9 9 0 1 1 18 0v4M7 13H5a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h2zm10 0h2a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-2z"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4q0-1-2-1H5q-2 0-2 2v9q0 2 2 2"/></symbol>
+    <symbol id="refresh" viewBox="0 0 24 24"><path d="M20 10a8 8 0 0 0-14-3l-2 3m0-6v6h6m-6 4a8 8 0 0 0 14 3l2-3m0 6v-6h-6"/></symbol>
+    <symbol id="rss" viewBox="0 0 24 24"><path d="M4 4c8.84 0 16 7.16 16 16M4 11a9 9 0 0 1 9 9"/><circle cx="5.5" cy="18.5" r="1.3" fill="currentColor"/></symbol>
+    <symbol id="more" viewBox="0 0 24 24"><path d="M5 12h.1M12 12h.1M19 12h.1" stroke-width="4"/></symbol>
+  </svg>
+
+  <header>
+    <div class="wrap bar">
+      <div class="brand"><img src="/static/mark.svg" width="37" height="37" alt="">Acousmaton</div>
+      <div class="status" role="status" id="status">Connecting</div>
+      <button id="help" class="plain" aria-label="How to listen"><svg><use href="#headphones"/></svg>How to listen</button>
+      <button id="account" hidden>Sign in</button>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <div id="setup-hero" hidden>
+          <h1>Set up your<br>server<span>.</span></h1>
+          <p>Create the first admin account here on localhost to manage feeds and invite people.</p>
+          <button id="begin" class="primary">Create admin account</button>
+        </div>
+        <div id="owner-hero" hidden>
+          <h1>Turn YouTube into<br>a podcast<span>.</span></h1>
+          <p>Follow channels and playlists in your favorite podcast app.</p>
+        </div>
+        <div id="guest-hero">
+          <h1>Listen in your<br>podcast app<span>.</span></h1>
+          <p>Copy a feed URL below and follow the show in your favorite app.</p>
+        </div>
+      </div>
+      <div class="art" aria-hidden="true">
+        <svg viewBox="0 0 480 130" class="wave">
+          <path d="M2 61v8m8-13v18m8-30v42m8-34v26m8-21v16m8-31v46m8-55v64m8-78v92m8-64v36m8-51v66m8-84v102m8-67v32m8-44v56m8-35v14m8-28v42m8-53v64m8-76v88m8-60v32m8-30v28M346 15v100m8-78v56m8-47v38m8-62v86m8-79v72m8-46v20m8-24v28m8-45v62m8-77v92m8-58v24m8-48v72m8-97v122m8-96v70m8-56v42m8-30v18m8-24v30m8-20v10"/>
+        </svg>
+        <img src="/static/tape.svg" alt="">
+      </div>
+    </section>
+
+    <section id="usage" hidden aria-label="Your account">
+      <strong id="username"></strong>
+      <span id="quotas"></span>
+      <a id="admin-link" href="/admin" hidden>Administration ↗</a>
+    </section>
+    <p id="at-limit" hidden>Feed limit reached. Remove a feed or ask an admin for more space.</p>
+    <form id="create" hidden>
+      <div class="source">
+        <label for="url">YouTube channel or playlist</label>
+        <div class="field">
+          <svg><use href="#link"/></svg>
+          <input id="url" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"
+                 placeholder="Paste a YouTube URL or @handle" maxlength="2048" required>
+        </div>
+      </div>
+      <div>
+        <label for="interval">Refresh interval</label>
+        <div class="field">
+          <svg><use href="#clock"/></svg>
+          <select id="interval">
+            <option value="15">Every 15 minutes</option>
+            <option value="30">Every 30 minutes</option>
+            <option value="60" selected>Every hour</option>
+            <option value="180">Every 3 hours</option>
+            <option value="360">Every 6 hours</option>
+            <option value="720">Every 12 hours</option>
+            <option value="1440">Every day</option>
+            <option value="custom">Custom…</option>
+          </select>
+          <svg class="arrow"><use href="#chevron"/></svg>
+        </div>
+      </div>
+      <button class="primary" id="submit"><svg><use href="#plus"/></svg><span>Create feed</span></button>
+      <div id="custom" hidden><label for="minutes">Refresh every</label>
+        <input type="number" id="minutes" min="1" max="10080" value="60" required disabled>minutes
+      </div>
+      <div id="form-error" class="error" role="alert" hidden></div>
+    </form>
+    <section class="library">
+      <div class="library-head">
+        <h2><span id="library-title">Public feeds</span> <span id="count" hidden></span></h2>
+        <nav id="view" aria-label="Feed library" hidden>
+          <button data-view="own">Mine</button>
+          <button data-view="public">Public</button>
+          <button data-view="all" hidden>All users</button>
+        </nav>
+      </div>
+      <div id="empty" hidden>
+        <div class="stack"><svg><use href="#rss"/></svg></div>
+        <h3>No feeds yet</h3>
+        <p>Add a channel or playlist above to create your first feed.</p>
+      </div>
+      <div id="feeds"></div>
+      <p id="load-error" role="alert" class="error" hidden></p>
+    </section>
+  </main>
+
+  <template id="feed">
+    <article>
+      <img width="60" height="60" alt="" loading="lazy">
+      <div class="info">
+        <a class="title" target="_blank" rel="noreferrer"></a>
+        <p class="meta"></p>
+        <p class="error" hidden></p>
+      </div>
+      <div class="actions">
+        <button class="copy"><svg><use href="#copy"/></svg>Copy feed URL</button>
+        <button class="refresh plain" title="Refresh now" aria-label="Refresh now"><svg><use href="#refresh"/></svg></button>
+        <button class="more plain" title="Manage feed" aria-label="Manage feed"><svg><use href="#more"/></svg></button>
+      </div>
+    </article>
+  </template>
+
+  <dialog id="details" aria-labelledby="feed-title">
+    <button class="close plain" aria-label="Close"><svg><use href="#plus"/></svg></button>
+    <div class="kicker" id="reason" role="status"></div>
+    <h2 id="feed-title"></h2>
+    <div class="row link-heading">
+      <label id="link-label" for="feed-url">Podcast feed URL</label>
+      <button class="inline" id="switch-privacy" hidden>Show private link</button>
+    </div>
+    <div class="row"><input id="feed-url" readonly><button class="primary" id="copy-url"><svg><use href="#copy"/></svg>Copy</button></div>
+    <p id="switch-link" hidden><span></span> <button class="inline"></button></p>
+    <p id="secret" hidden>Private link. Anyone with this link can listen.</p>
+    <p>In Apple Podcasts, open <b>Library → … → Follow a Show by URL</b> and paste this link. Other apps may call it <b>Add by RSS</b>.</p>
+    <p id="local" hidden>This link works on this computer only. <button class="inline">Listen on a phone</button></p>
+    <fieldset id="manage" disabled>
+      <hr>
+      <form id="schedule">
+        <label id="visibility" class="switch"><input type="checkbox" id="public">List this feed publicly</label>
+        <p id="publish-help">Anyone can find and subscribe to a public feed without signing in.</p>
+        <label for="edit">Refresh every</label>
+        <div class="row"><input id="edit" type="number" min="1" max="10080" required>minutes<button>Save</button></div>
+      </form>
+      <p><button id="rotate" class="inline">Replace private link</button></p>
+      <div id="rotation" hidden>
+        <p>The old private feed and audio links will stop working. Anyone using them must subscribe again. Public links stay the same.</p>
+        <button id="keep">Cancel</button> <button id="replace" class="danger">Replace private link</button>
+      </div>
+      <div class="row bottom"><a id="open" target="_blank" rel="noreferrer">View RSS ↗</a><button id="remove" class="inline">Remove feed</button></div>
+      <div id="confirm" hidden>
+        <p>Removing this feed will stop playback for everyone using its URL.</p>
+        <button id="cancel">Cancel</button> <button class="danger" id="delete">Remove feed</button>
+      </div>
+    </fieldset>
+    <p class="error" id="dialog-error" role="alert" hidden></p>
+  </dialog>
+  <dialog id="guide" aria-labelledby="guide-title">
+    <button class="close plain" aria-label="Close"><svg><use href="#plus"/></svg></button>
+    <h2 id="guide-title">How to listen</h2>
+    <ol>
+      <li id="how-create">Paste a public YouTube channel or playlist link, pick a refresh interval and select <b>Create feed</b>.</li>
+      <li>Copy the feed URL. In Apple Podcasts, go to <b>Library → … → Follow a Show by URL</b>. In other apps, look for <b>Add by RSS</b>.</li>
+      <li>Paste the link and follow the show. Keep Acousmaton running for playback and updates.</li>
+    </ol>
+    <hr>
+    <h3>Listening on a phone?</h3>
+    <p>Send yourself the feed URL and open it in your podcast app. A localhost link only works on the server itself. To copy a public network address from localhost, open the feed’s menu and choose <b>Use external URL</b>.</p>
+  </dialog>
+  <dialog id="access" aria-labelledby="access-title">
+    <button class="close plain" aria-label="Close"><svg><use href="#plus"/></svg></button>
+    <h2 id="access-title">Sign in</h2>
+    <form id="login" method="post">
+      <p id="transport" hidden><strong>This connection is unencrypted.</strong> Someone on the network could read your password or take over your session. Use HTTPS if available.</p>
+      <p id="account-help"></p>
+      <label id="code-label" hidden>Invitation code
+        <input id="code" type="text" maxlength="100" autocomplete="one-time-code" spellcheck="false" disabled required>
+      </label>
+      <label>Username
+        <input id="name" type="text" autocapitalize="none" spellcheck="false" autocomplete="username" maxlength="32" required>
+      </label>
+      <label>Password
+        <input id="password" type="password" autocomplete="current-password" required>
+      </label>
+      <button class="primary" id="enter">Sign in</button>
+      <button class="inline" id="join" type="button">Use an invitation code</button>
+    </form>
+    <p class="error" id="access-error" role="alert" hidden></p>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>

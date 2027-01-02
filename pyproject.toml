@@ -1,0 +1,59 @@
+[build-system]
+build-backend = "uv_build"
+requires = [ "uv-build>=0.9,<0.14" ]
+
+[project]
+name = "acousmaton"
+version = "0.1.0"
+description = "A personal podcast server for YouTube channels and playlists"
+readme = "README.md"
+license = "EUPL-1.2"
+license-files = [ "LICENSE" ]
+requires-python = ">=3.12"
+classifiers = [
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3.15",
+]
+dependencies = [
+  "deno>=2.3,<3",
+  "flask>=3.1,<4",
+  "flask-login>=0.6.3,<1",
+  "imageio-ffmpeg>=0.6,<1",
+  "platformdirs>=4,<5",
+  "waitress>=3,<4",
+  "yt-dlp[default]>=2026.7.4",
+]
+scripts.acousmaton = "acousmaton.cli:main"
+
+[dependency-groups]
+dev = [
+  "mutagen>=1.47,<2",
+  "mypy>=2.5",
+  "pre-commit>=4.6,<5",
+  "pyproject-fmt>=2.6",
+  "ruff>=0.14",
+]
+build = [
+  "pyinstaller>=6.16",
+]
+
+[tool.uv]
+build-backend.source-include = [
+  ".pre-commit-config.yaml",
+  "DEVELOPMENT.md",
+  "licenses/FFmpeg-GPL-3.0.txt",
+  "scripts/build.py",
+  "acousmaton.toml",
+  "tests/**/*.py",
+  "uv.lock",
+]
+
+[tool.ruff]
+line-length = 100
+lint.select = [ "B", "E", "F", "I", "RUF", "SIM", "UP", "W" ]
+
+[tool.pyproject-fmt]
+column_width = 100
